@@ -89,12 +89,12 @@ class MWebCRUDBase:
 
         return model
 
-    async def save_existing(self, data: dict, request: MWebDTO | MWebBaseDTO | MWebIDDTO | MWebDatedDTO, record_id: int | None = None, uuid: str | None = None, before_save: Optional[BeforeAfterSaveCallable] = None, after_save: Optional[BeforeAfterSaveCallable] = None, model_instance: MWebBaseModel | None = None, ignore_keys: list[str] | None = None, query: MWebQueryProcessor | None = None, fsp : str | None = None):
+    async def save_existing(self, data: dict, request: MWebDTO | MWebBaseDTO | MWebIDDTO | MWebDatedDTO, record_id: int | None = None, uuid: str | None = None, before_save: Optional[BeforeAfterSaveCallable] = None, after_save: Optional[BeforeAfterSaveCallable] = None, model_instance: MWebBaseModel | None = None, ignore_keys: list[str] | None = None, query: MWebQueryProcessor | None = None, fsp : str | None = None, load_error_message: str | None = None):
         if not model_instance:
             if record_id:
-                model_instance = await self.get_by_id(record_id=record_id, raise_error=True, query=query)
+                model_instance = await self.get_by_id(record_id=record_id, raise_error=True, query=query, message=load_error_message)
             elif uuid:
-                model_instance = await self.get_by_uuid(uuid=uuid, raise_error=True, query=query)
+                model_instance = await self.get_by_uuid(uuid=uuid, raise_error=True, query=query, message=load_error_message)
             else:
                 raise MWebCRUDException(message=MWebCRUDConfig.RECORD_ID_OR_UUID_REQUIRED_MSG)
         return await self.save(data=data, request=request, before_save=before_save, after_save=after_save, model_instance=model_instance, ignore_keys=ignore_keys, fsp=fsp)

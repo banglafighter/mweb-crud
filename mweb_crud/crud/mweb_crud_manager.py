@@ -141,7 +141,7 @@ class CRUDManager(MWebCRUDBase):
                 fsp = MwUtil.fsp()
             data = await self._mweb_crud_file.process_and_upload_files(request=request, upload_path=upload_path, upload_customizer=upload_customizer, data=data, uuid=existing_uuid, fsp=fsp)
 
-        updated_model = await self.save_existing(record_id=record_id, uuid=uuid, data=data, request=request, before_save=before_save, after_save=after_save, model_instance=model_instance, ignore_keys=ignore_keys, query=query, fsp=fsp)
+        updated_model = await self.save_existing(record_id=record_id, uuid=uuid, data=data, request=request, before_save=before_save, after_save=after_save, model_instance=model_instance, ignore_keys=ignore_keys, query=query, fsp=fsp, load_error_message=load_error_message)
         if as_model:
             return updated_model
 

@@ -7,7 +7,7 @@ from mweb_orm import MWebBaseModel, MWebIDModel, MWebDatedModel, MWebModel, Pagi
 class ResponseMaker:
 
     @classmethod
-    async def success(cls, content: str | dict | list = None, message: str = None, code: int = None, http_code: int = None, headers: dict = None):
+    async def success(cls, content: str | dict | list | None = None, message: str | None = None, code: int | None = None, http_code: int | None = None, headers: dict | None = None, pagination: Pagination | None = None):
         if not code:
             code = MWebRESTResponseCode.success
 
@@ -22,6 +22,9 @@ class ResponseMaker:
             response.message = content
         else:
             response.data = content
+
+        if pagination:
+            response.set_pagination(pagination=pagination)
 
         return await MWebResponse.json_response(content=response.to_json(), headers=headers, http_code=http_code)
 

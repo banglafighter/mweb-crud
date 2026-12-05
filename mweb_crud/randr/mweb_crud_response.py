@@ -6,13 +6,13 @@ from mweb_orm import Pagination
 
 @dataclass(kw_only=True)
 class MWebRESTResponseData(SDLize):
-    status: str = None
-    code: int = None
-    httpCode: int = None
-    message: str = None
-    data: dict | list = None
-    error: dict = None
-    pagination: Pagination = None
+    status: str | None = None
+    code: int | None = None
+    httpCode: int | None = None
+    message: str | None = None
+    data: dict | list | None = None
+    error: dict | None = None
+    pagination: Pagination | None = None
 
     def set_pagination(self, pagination: Pagination, data: list = None):
         if data:
@@ -44,13 +44,13 @@ class MWebRESTResponseData(SDLize):
 
 class MWebRESTResponse:
     @staticmethod
-    def unexpected_error(message: str = None) -> MWebRESTResponseData:
+    def unexpected_error(message: str | None = None) -> MWebRESTResponseData:
         if not message:
             message = "Unexpected Error"
         return MWebRESTResponse.error(message=message)
 
     @staticmethod
-    def error(message: str, error: dict = None, code: int = None, http_code: int = None) -> MWebRESTResponseData:
+    def error(message: str, error: dict | None = None, code: int | None = None, http_code: int | None = None) -> MWebRESTResponseData:
         if not code:
             code = MWebRESTResponseCode.error
 

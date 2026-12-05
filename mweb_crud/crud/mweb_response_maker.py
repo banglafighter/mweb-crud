@@ -59,7 +59,7 @@ class ResponseMaker:
         return await MWebResponse.make_response(content=content, headers=headers, http_code=http_code)
 
     @classmethod
-    async def paginated(cls, paginated_model: Pagination, data: list, message: str = None, code: int = None, http_code: int = None, headers: dict = None, as_dict: bool = False):
+    async def paginated(cls, paginated_model, data: list, message: str = None, code: int = None, http_code: int = None, headers: dict = None, as_dict: bool = False):
         response = MWebRESTResponseData(
             status=MWebRESTResponseStatus.success,
             code=code,
